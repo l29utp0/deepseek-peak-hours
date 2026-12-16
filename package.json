@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Shows whether DeepSeek API peak hours are active, with a countdown and schedule details.",
+  "license": "MIT",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
