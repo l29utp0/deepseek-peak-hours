@@ -1,0 +1,51 @@
+import z from '@deepseek-ai/schemastery';
+
+const DEFAULT_PEAK_WINDOWS = [
+  { start: '01:00', end: '04:00' },
+  { start: '06:00', end: '10:00' },
+];
+
+const DEFAULT_WEEKDAYS = [1, 2, 3, 4, 5];
+
+const DEFAULT_HOLIDAYS = {
+  2026: [
+    '2026-01-01', '2026-01-02', '2026-01-03',
+    '2026-02-15', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19',
+    '2026-02-20', '2026-02-21', '2026-02-22', '2026-02-23',
+    '2026-04-04', '2026-04-05', '2026-04-06',
+    '2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04', '2026-05-05',
+    '2026-06-19', '2026-06-20', '2026-06-21',
+    '2026-09-25', '2026-09-26', '2026-09-27',
+    '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04', '2026-10-05',
+    '2026-10-06', '2026-10-07',
+  ],
+  2027: [
+    '2027-01-01', '2027-01-02', '2027-01-03',
+    '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09',
+    '2027-02-10', '2027-02-11', '2027-02-12', '2027-02-13',
+    '2027-04-03', '2027-04-04', '2027-04-05',
+    '2027-05-01', '2027-05-02', '2027-05-03', '2027-05-04', '2027-05-05',
+    '2027-06-09', '2027-09-15',
+    '2027-10-01', '2027-10-02', '2027-10-03', '2027-10-04', '2027-10-05',
+    '2027-10-06', '2027-10-07',
+  ],
+};
+
+const DEFAULT_HOLIDAY_SOURCES = {
+  2026: 'https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm',
+  2027: 'https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm',
+};
+
+export const Config = z.object({
+  peakWindows: z.array(z.object({
+    start: z.string(),
+    end: z.string(),
+  })).default(DEFAULT_PEAK_WINDOWS).volatile(),
+  weekdays: z.array(z.number()).default(DEFAULT_WEEKDAYS).volatile(),
+  holidays: z.dict(z.array(z.string())).default(DEFAULT_HOLIDAYS).volatile(),
+  asOf: z.string().default('2026-12-16').volatile(),
+  sourceUrl: z.string().default('https://api-docs.deepseek.com/quick_start/pricing').volatile(),
+  holidaySources: z.dict(z.string()).default(DEFAULT_HOLIDAY_SOURCES).volatile(),
+});
+
+export function apply() {}

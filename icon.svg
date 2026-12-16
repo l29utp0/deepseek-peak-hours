@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="DeepSeek peak hours">
+  <rect width="64" height="64" rx="14" fill="#0b1f3a"/>
+  <circle cx="32" cy="30" r="18" fill="none" stroke="#8ab4f8" stroke-width="3"/>
+  <path d="M32 18v12l8 5" fill="none" stroke="#8ab4f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 48c5-6 10-6 15-1s10 5 15 0 7-5 10-3" fill="none" stroke="#f6ad55" stroke-width="3" stroke-linecap="round"/>
+</svg>
