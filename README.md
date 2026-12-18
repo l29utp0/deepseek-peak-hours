@@ -2,7 +2,7 @@
 
 A DeepSeek Harness web add-on that shows whether DeepSeek API peak hours are active.
 
-The add-on adds a chip to the composer dock. The chip reads "Peak · ends in …" or "Off-peak · next peak in …" and shows the countdown to the next change. It appears only when the session's effective selected model routes through a DeepSeek provider (DeepSeek Account or DeepSeek API); it is hidden when another provider is selected or no model is selected. Click the chip to open the "DeepSeek peak hours" details panel with:
+The add-on adds a chip to the composer dock, and to the New Session options row on the new-session screen. The chip reads "Peak · ends in …" or "Off-peak · next peak in …" and shows the countdown to the next change. It appears only when the session's effective selected model routes through a DeepSeek provider (DeepSeek Account or DeepSeek API); it is hidden when another provider is selected or no model is selected. Click the chip to open the "DeepSeek peak hours" details panel with:
 
 - The weekly schedule in local time and UTC
 - Current Chinese public holiday status and the next bundled holiday

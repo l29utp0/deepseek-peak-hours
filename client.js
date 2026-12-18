@@ -725,26 +725,34 @@ window.__ModuleLoader__.load({
         for (const key of ['peakWindows', 'weekdays', 'holidays', 'asOf', 'sourceUrl', 'holidaySources']) {
           if (synced[key]) hooks[key] = synced[key];
         }
+        const slotInject = (sessionId) => {
+          let directory = EMPTY_MODEL_DIRECTORY_STORE;
+          try {
+            if (ctx.modelDirectories && typeof ctx.modelDirectories.directoryFor === 'function') {
+              directory = ctx.modelDirectories.directoryFor(sessionId).store;
+            }
+          } catch (error) {
+            directory = EMPTY_MODEL_DIRECTORY_STORE;
+          }
+          return {
+            ...(Object.keys(hooks).length > 0 ? { hooks } : {}),
+            directory,
+          };
+        };
         ctx.effect(() => ctx.locale.register(NS, { en: EN }), 'deepseek-peak-hours: locale');
         ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
           name: 'conversation.composer.dock',
           id: 'deepseek-peak-hours',
           order: 2,
           locale: NS,
-          inject: (sessionId) => {
-            let directory = EMPTY_MODEL_DIRECTORY_STORE;
-            try {
-              if (ctx.modelDirectories && typeof ctx.modelDirectories.directoryFor === 'function') {
-                directory = ctx.modelDirectories.directoryFor(sessionId).store;
-              }
-            } catch (error) {
-              directory = EMPTY_MODEL_DIRECTORY_STORE;
-            }
-            return {
-              ...(Object.keys(hooks).length > 0 ? { hooks } : {}),
-              directory,
-            };
-          },
+          inject: slotInject,
+        }, PeakHoursGate));
+        ctx.slots.inject('conversation.hero.options', () => ctx.slots.register({
+          name: 'conversation.hero.options',
+          id: 'deepseek-peak-hours',
+          order: 100,
+          locale: NS,
+          inject: slotInject,
         }, PeakHoursGate));
       },
     };
